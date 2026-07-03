@@ -1,0 +1,13 @@
+# Base de données (contient des données utilisateurs, ne pas versionner)
+tasks.db
+
+# Python
+__pycache__/
+*.pyc
+venv/
+env/
+
+# Éditeurs / OS
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyFlow — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    (function () {
+      if (!localStorage.getItem('studyflow_user')) {
+        window.location.replace('landing.html');
+      }
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- ══════════ NAVBAR ══════════ -->
+  <header class="navbar">
+    <span class="navbar__brand">StudyFlow</span>
+    <div class="navbar__right">
+      <span class="navbar__user" id="welcome-msg"></span>
+      <button class="navbar__logout" id="logout-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        Déconnexion
+      </button>
+    </div>
+  </header>
+
+  <!-- ══════════ PAGE ══════════ -->
+  <div class="page">
+
+    <!-- KPI STRIP -->
+    <div class="kpi-strip">
+      <div class="kpi kpi--purple">
+        <p class="kpi__label">Tâches totales</p>
+        <p class="kpi__value" id="total-tasks">0</p>
+      </div>
+      <div class="kpi kpi--green">
+        <p class="kpi__label">Terminées</p>
+        <p class="kpi__value" id="done-tasks">0</p>
+      </div>
+      <div class="kpi kpi--sky">
+        <p class="kpi__label">Niveau</p>
+        <p class="kpi__value" id="level-value">1</p>
+        <div class="kpi__xp-bar"><div class="kpi__xp-fill" id="xp-bar-fill"></div></div>
+        <p class="kpi__xp-text"><span id="xp-count">0</span> XP · <span id="xp-to-next">100</span> avant niv. suivant</p>
+      </div>
+      <div class="kpi kpi--amber">
+        <p class="kpi__label">Stress</p>
+        <p class="kpi__value" id="stress-level">Faible</p>
+      </div>
+    </div>
+
+    <!-- MAIN LAYOUT -->
+    <div class="layout">
+
+      <!-- ── SIDEBAR ── -->
+      <aside class="sidebar">
+
+        <!-- ADD FORM -->
+        <div class="card">
+          <h2 class="card__heading">Nouvelle tâche</h2>
+          <div class="field">
+            <label class="label" for="title">Titre</label>
+            <input class="input" type="text" id="title" placeholder="Ex : Devoir de maths" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label class="label" for="subject">Matière</label>
+            <input class="input" type="text" id="subject" placeholder="Ex : Maths, Info…" autocomplete="off" />
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label class="label" for="priority">Priorité</label>
+              <select class="input" id="priority">
+                <option value="Faible">Faible</option>
+                <option value="Moyenne">Moyenne</option>
+                <option value="Haute">Haute</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="label" for="deadline">Deadline</label>
+              <input class="input" type="date" id="deadline" />
+            </div>
+          </div>
+          <button class="btn-add" id="add-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Ajouter la tâche
+          </button>
+        </div>
+
+        <!-- FILTERS -->
+        <div class="card">
+          <h2 class="card__heading">Filtrer</h2>
+          <div class="field">
+            <label class="label" for="filter-subject">Matière</label>
+            <select class="input" id="filter-subject">
+              <option value="all">Toutes les matières</option>
+            </select>
+          </div>
+          <div class="field" style="margin-top:12px">
+            <label class="label" for="filter-status">Statut</label>
+            <select class="input" id="filter-status">
+              <option value="all">Tous les statuts</option>
+              <option value="À faire">À faire</option>
+              <option value="Terminée">Terminée</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- PROGRESS -->
+        <div class="card">
+          <h2 class="card__heading">Progression</h2>
+          <div class="progress">
+            <div class="progress__track">
+              <div class="progress__fill" id="progress-fill"></div>
+            </div>
+            <span class="progress__label" id="progress-text">0 %</span>
+          </div>
+        </div>
+
+      </aside>
+
+      <!-- ── TASK COLUMN ── -->
+      <section class="task-col">
+        <div class="card card--flush">
+          <div class="card__top">
+            <h2 class="card__heading">Mes tâches</h2>
+            <div class="sort-bar">
+              <span class="sort-label">Trier par</span>
+              <button class="sort-btn active" data-sort="default">Défaut</button>
+              <button class="sort-btn" data-sort="deadline">Deadline</button>
+              <button class="sort-btn" data-sort="priority">Priorité</button>
+            </div>
+          </div>
+          <div id="task-list" class="task-list"></div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ══════════ EDIT MODAL ══════════ -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal__header">
+        <h3 class="modal__title">Modifier la tâche</h3>
+        <button class="modal__close" id="modal-close" aria-label="Fermer">✕</button>
+      </div>
+      <div class="modal__body">
+        <div class="field">
+          <label class="label" for="edit-title">Titre</label>
+          <input class="input" type="text" id="edit-title" autocomplete="off" />
+        </div>
+        <div class="field" style="margin-top:14px">
+          <label class="label" for="edit-subject">Matière</label>
+          <input class="input" type="text" id="edit-subject" autocomplete="off" />
+        </div>
+        <div class="field-row" style="margin-top:14px">
+          <div class="field">
+            <label class="label" for="edit-priority">Priorité</label>
+            <select class="input" id="edit-priority">
+              <option value="Faible">Faible</option>
+              <option value="Moyenne">Moyenne</option>
+              <option value="Haute">Haute</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label" for="edit-deadline">Deadline</label>
+            <input class="input" type="date" id="edit-deadline" />
+          </div>
+        </div>
+      </div>
+      <div class="modal__footer">
+        <button class="btn-cancel" id="modal-cancel">Annuler</button>
+        <button class="btn-save" id="modal-save">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
