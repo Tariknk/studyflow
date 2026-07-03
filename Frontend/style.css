@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════
-   DESIGN TOKENS
+   VARIABLES GLOBALES — Couleurs, tailles et espacements réutilisés partout
 ═══════════════════════════════════════ */
 :root {
   --bg:           #08111e;
@@ -33,7 +33,7 @@
 }
 
 /* ═══════════════════════════════════════
-   RESET
+   REMISE À ZÉRO — Supprime les marges et styles par défaut du navigateur
 ═══════════════════════════════════════ */
 *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
 html { scroll-behavior:smooth; }
@@ -46,7 +46,7 @@ body {
   overflow-x: hidden;
 }
 
-/* Ambient glow (fixed layer) */
+/* Lueur ambiante (couche fixe) */
 body::before {
   content: '';
   position: fixed; inset: 0; z-index: 0; pointer-events: none;
@@ -104,7 +104,7 @@ body::before {
 }
 
 /* ═══════════════════════════════════════
-   PAGE WRAPPER
+   CONTENEUR PRINCIPAL — Limite la largeur du contenu et ajoute les marges
 ═══════════════════════════════════════ */
 .page {
   position: relative; z-index:1;
@@ -113,7 +113,7 @@ body::before {
 }
 
 /* ═══════════════════════════════════════
-   KPI STRIP
+   TUILES DE STATISTIQUES — Les 4 cartes en haut (tâches, XP, stress…)
 ═══════════════════════════════════════ */
 .kpi-strip {
   display: grid;
@@ -133,11 +133,11 @@ body::before {
 }
 .kpi:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(0,0,0,.3); }
 
-/* Colored top rule */
+/* Barre colorée en haut */
 .kpi::before {
   content: ''; position:absolute; top:0; left:0; right:0; height:2px; border-radius:var(--r-lg) var(--r-lg) 0 0;
 }
-/* Faint glow blob bottom-right */
+/* Halo lumineux en bas à droite */
 .kpi::after {
   content: ''; position:absolute;
   width:90px; height:90px; border-radius:50%;
@@ -171,7 +171,7 @@ body::before {
 }
 
 /* ═══════════════════════════════════════
-   MAIN LAYOUT
+   DISPOSITION PRINCIPALE — Deux colonnes : sidebar gauche + tâches droite
 ═══════════════════════════════════════ */
 .layout {
   display: grid;
@@ -181,12 +181,12 @@ body::before {
 }
 
 /* ═══════════════════════════════════════
-   SIDEBAR
+   BARRE LATÉRALE GAUCHE — Formulaire, filtres et progression
 ═══════════════════════════════════════ */
 .sidebar { display:flex; flex-direction:column; gap:16px; }
 
 /* ═══════════════════════════════════════
-   CARD
+   CARTE — Bloc avec fond sombre, bords et coins arrondis
 ═══════════════════════════════════════ */
 .card {
   background: var(--card);
@@ -203,7 +203,7 @@ body::before {
 }
 
 /* ═══════════════════════════════════════
-   FORM ELEMENTS
+   ÉLÉMENTS DE FORMULAIRE — Champs de texte, menus déroulants, labels
 ═══════════════════════════════════════ */
 .field { display:flex; flex-direction:column; gap:6px; }
 .field-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
@@ -233,10 +233,10 @@ body::before {
   box-shadow: 0 0 0 3px rgba(14,165,233,.12);
 }
 
-/* Date picker icon */
+/* Icône du sélecteur de date */
 .input[type="date"]::-webkit-calendar-picker-indicator { filter:invert(.4); cursor:pointer; }
 
-/* Custom select arrow */
+/* Flèche personnalisée du select */
 select.input {
   cursor: pointer;
   background-image:
@@ -249,7 +249,7 @@ select.input {
 }
 select.input option { background:#1a2a3e; color:var(--t1); }
 
-/* Card spacing between fields */
+/* Espacement entre les champs */
 .card .field + .field { margin-top:14px; }
 .card .field-row      { margin-top:14px; }
 
@@ -268,7 +268,7 @@ select.input option { background:#1a2a3e; color:var(--t1); }
 .btn-add:active { transform:translateY(0); }
 
 /* ═══════════════════════════════════════
-   PROGRESS
+   BARRE DE PROGRESSION — Affiche le pourcentage de tâches terminées
 ═══════════════════════════════════════ */
 .progress { display:flex; flex-direction:column; gap:8px; }
 
@@ -292,12 +292,12 @@ select.input option { background:#1a2a3e; color:var(--t1); }
 .progress__label { font-size:.9rem; font-weight:700; color:var(--t2); }
 
 /* ═══════════════════════════════════════
-   TASK COLUMN
+   COLONNE DE TÂCHES — Zone de droite qui reste visible en défilant
 ═══════════════════════════════════════ */
 .task-col { min-width:0; position:sticky; top:calc(var(--nav-h) + 20px); }
 
 /* ═══════════════════════════════════════
-   TASK LIST
+   LISTE DES TÂCHES — Conteneur de toutes les tâches affichées
 ═══════════════════════════════════════ */
 .task-list {
   display: flex; flex-direction:column;
@@ -305,13 +305,13 @@ select.input option { background:#1a2a3e; color:var(--t1); }
   gap: 10px;
 }
 
-/* Empty state */
+/* État vide */
 .task-list > p {
   text-align:center; color:var(--t3);
   font-size:.93rem; padding:40px 0;
 }
 
-/* ── TASK ITEM ── */
+/* ── TÂCHE INDIVIDUELLE — Chaque ligne de la liste ── */
 .task-item {
   background: var(--bg2);
   border: 1px solid var(--card-border);
@@ -332,7 +332,7 @@ select.input option { background:#1a2a3e; color:var(--t1); }
 .task-item.medium { border-left-color: var(--amber); }
 .task-item.low    { border-left-color: var(--green); }
 
-/* Row: title + badges */
+/* Ligne : titre + badges */
 .task-header { margin-bottom:8px; }
 .task-title {
   font-size: .97rem; font-weight:700; color:var(--t1);
@@ -340,7 +340,7 @@ select.input option { background:#1a2a3e; color:var(--t1); }
 }
 .task-header .task-meta { display:flex; flex-wrap:wrap; gap:5px; }
 
-/* Row: subject / deadline */
+/* Ligne : matière / deadline */
 .task-item > .task-meta {
   font-size: .81rem; color:var(--t2);
   display:flex; gap:14px; flex-wrap:wrap;
@@ -348,7 +348,7 @@ select.input option { background:#1a2a3e; color:var(--t1); }
 }
 .task-item > .task-meta strong { color:var(--t2); font-weight:500; }
 
-/* Action row */
+/* Ligne des actions */
 .task-actions { display:flex; gap:7px; flex-wrap:wrap; }
 
 .done-btn {
@@ -374,7 +374,7 @@ select.input option { background:#1a2a3e; color:var(--t1); }
 .delete-btn:hover { background:rgba(239,68,68,.2); transform:translateY(-1px); }
 
 /* ═══════════════════════════════════════
-   BADGES
+   ÉTIQUETTES (BADGES) — Petits indicateurs colorés : priorité, statut, retard
 ═══════════════════════════════════════ */
 .badge {
   display:inline-flex; align-items:center;
@@ -397,7 +397,7 @@ select.input option { background:#1a2a3e; color:var(--t1); }
 }
 
 /* ═══════════════════════════════════════
-   SCROLLBAR
+   BARRE DE DÉFILEMENT — Personnalisation visuelle (navigateurs WebKit)
 ═══════════════════════════════════════ */
 ::-webkit-scrollbar { width:6px; }
 ::-webkit-scrollbar-track { background:transparent; }
@@ -405,7 +405,7 @@ select.input option { background:#1a2a3e; color:var(--t1); }
 ::-webkit-scrollbar-thumb:hover { background:rgba(99,119,170,.5); }
 
 /* ═══════════════════════════════════════
-   ANIMATIONS
+   ANIMATIONS — Définition des effets d'entrée des éléments
 ═══════════════════════════════════════ */
 @keyframes rise {
   from { opacity:0; transform:translateY(14px); }
@@ -432,7 +432,7 @@ select.input option { background:#1a2a3e; color:var(--t1); }
 }
 
 /* ═══════════════════════════════════════
-   TASK CARD TOP (heading + sort)
+   EN-TÊTE DE LA CARTE DE TÂCHES — Titre + boutons de tri
 ═══════════════════════════════════════ */
 .card__top {
   display: flex; align-items: center;
@@ -556,7 +556,7 @@ select.input option { background:#1a2a3e; color:var(--t1); }
 .kpi:nth-child(4) { animation-delay:.20s; }
 
 /* ═══════════════════════════════════════
-   RESPONSIVE
+   ADAPTATION MOBILE ET TABLETTE — Le design s'ajuste selon la taille de l'écran
 ═══════════════════════════════════════ */
 @media (max-width: 1080px) {
   .layout { grid-template-columns: 320px 1fr; }

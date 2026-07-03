@@ -47,7 +47,7 @@
       pointer-events: none;
     }
 
-    /* ── NAVBAR ── */
+    /* ── BARRE DE NAVIGATION EN HAUT DE PAGE ── */
     nav {
       position: fixed;
       top: 0; left: 0; right: 0;
@@ -100,7 +100,7 @@
       box-shadow: 0 8px 30px rgba(124,58,237,0.52);
     }
 
-    /* ── HERO ── */
+    /* ── SECTION HÉROS — Grande zone d'accroche en haut de la page ── */
     .hero {
       min-height: 100vh;
       display: flex;
@@ -207,7 +207,7 @@
       transform: translateY(-2px);
     }
 
-    /* ── APP MOCKUP ── */
+    /* ── APERÇU DE L'APPLICATION — Carte flottante qui simule le dashboard ── */
     .hero-right {
       flex: 1;
       display: flex;
@@ -336,7 +336,7 @@
       animation: progAnim 1.8s ease 1.2s both;
     }
 
-    /* ── FEATURES ── */
+    /* ── SECTION FONCTIONNALITÉS — Grille de 6 cartes ── */
     .features {
       padding: 110px 6%;
     }
@@ -450,7 +450,7 @@
       line-height: 1.7;
     }
 
-    /* ── STATS BAND ── */
+    /* ── BANDE DE CHIFFRES CLÉS (500+ étudiants, 10k+ tâches…) ── */
     .stats-band {
       padding: 70px 6%;
       background: rgba(255,255,255,0.022);
@@ -484,7 +484,7 @@
       font-weight: 600;
     }
 
-    /* ── CTA SECTION ── */
+    /* ── APPEL À L'ACTION — Zone finale qui pousse à créer un compte ── */
     .cta-section {
       padding: 120px 6%;
       text-align: center;
@@ -533,7 +533,7 @@
       box-shadow: 0 18px 50px rgba(124,58,237,0.58);
     }
 
-    /* ── FOOTER ── */
+    /* ── PIED DE PAGE ── */
     footer {
       padding: 28px 6%;
       text-align: center;
@@ -548,7 +548,7 @@
       -webkit-text-fill-color: transparent;
     }
 
-    /* ── SCROLL REVEAL ── */
+    /* ── APPARITION AU DÉFILEMENT — Les éléments s'animent quand ils deviennent visibles ── */
     .reveal {
       opacity: 0;
       transform: translateY(28px);
@@ -557,7 +557,7 @@
 
     .reveal.show { opacity: 1; transform: translateY(0); }
 
-    /* ── ANIMATIONS ── */
+    /* ── DÉFINITION DES ANIMATIONS ── */
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(26px); }
       to   { opacity: 1; transform: translateY(0); }
@@ -578,7 +578,7 @@
       to   { width: 65%; }
     }
 
-    /* ── RESPONSIVE ── */
+    /* ── ADAPTATION MOBILE ET TABLETTE ── */
     @media (max-width: 920px) {
       .hero { flex-direction: column; padding-top: 100px; gap: 48px; }
       .hero-right { width: 100%; }

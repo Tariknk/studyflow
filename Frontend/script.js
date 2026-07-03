@@ -4,7 +4,8 @@ const API = 'http://127.0.0.1:5000';
 const user   = JSON.parse(localStorage.getItem('studyflow_user') || 'null');
 const userId = user?.id ?? null;
 
-/* ── DOM REFS ── */
+/* ── ÉLÉMENTS DU FORMULAIRE D'AJOUT ──
+   On récupère chaque champ du formulaire pour lire et réinitialiser les valeurs */
 const titleInput    = document.getElementById('title');
 const subjectInput  = document.getElementById('subject');
 const priorityInput = document.getElementById('priority');
@@ -12,6 +13,7 @@ const deadlineInput = document.getElementById('deadline');
 const addBtn        = document.getElementById('add-btn');
 const taskListEl    = document.getElementById('task-list');
 
+/* ── INDICATEURS DE STATISTIQUES (tuiles en haut de page) ── */
 const totalEl     = document.getElementById('total-tasks');
 const doneEl      = document.getElementById('done-tasks');
 const xpEl        = document.getElementById('xp-count');
@@ -24,7 +26,8 @@ const textEl      = document.getElementById('progress-text');
 const subFilter   = document.getElementById('filter-subject');
 const statFilter  = document.getElementById('filter-status');
 
-/* ── MODAL REFS ── */
+/* ── ÉLÉMENTS DE LA FENÊTRE DE MODIFICATION ──
+   La modale est la fenêtre qui s'ouvre quand on clique sur "Modifier" */
 const modalOverlay  = document.getElementById('modal-overlay');
 const modalClose    = document.getElementById('modal-close');
 const modalCancel   = document.getElementById('modal-cancel');
@@ -34,12 +37,12 @@ const editSubjectEl = document.getElementById('edit-subject');
 const editPrioEl    = document.getElementById('edit-priority');
 const editDlEl      = document.getElementById('edit-deadline');
 
-let tasks       = [];
-let currentSort = 'default';
-let editingId   = null;
+let tasks       = [];         // Liste de toutes les tâches chargées depuis le serveur
+let currentSort = 'default'; // Critère de tri actif : 'default', 'deadline' ou 'priority'
+let editingId   = null;      // Identifiant de la tâche en cours de modification
 
 /* ══════════════════════════════════════
-   API CALLS
+   APPELS API — Fonctions qui communiquent avec le serveur
 ══════════════════════════════════════ */
 
 async function fetchTasks() {
@@ -205,7 +208,7 @@ function getSortedTasks(list) {
   if (currentSort === 'priority') {
     return [...list].sort((a, b) => (PRIO_WEIGHT[b.priority] || 0) - (PRIO_WEIGHT[a.priority] || 0));
   }
-  return list; // default = order from API (newest first)
+  return list; // ordre par défaut = ordre de l'API (plus récent en premier)
 }
 
 /* ══════════════════════════════════════
@@ -336,7 +339,7 @@ document.getElementById('logout-btn')?.addEventListener('click', () => {
 });
 
 /* ══════════════════════════════════════
-   EVENTS & INIT
+   ÉVÉNEMENTS & INITIALISATION
 ══════════════════════════════════════ */
 
 addBtn.addEventListener('click', addTask);
